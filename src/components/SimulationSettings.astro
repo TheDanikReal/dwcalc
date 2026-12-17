@@ -12,9 +12,9 @@
         id="skillAccuracy"
         name="skillAccuracy"
     />
-    <label for="skillAccuracy" id="skillLabel">
+    <output for="skillAccuracy" id="skillLabel">
         Accuracy of skill checks: 60%
-    </label>
+    </output>
 
     <br />
 
@@ -44,7 +44,7 @@
         const current = event.currentTarget as HTMLInputElement;
         const accuracy = current.valueAsNumber / 100;
         setAccuracy(accuracy);
-        skillAccuracyLabelElem.textContent = `Accuracy of skill checks: ${accuracy * 100}%`;
+        skillAccuracyLabelElem.textContent = `Accuracy of skill checks: ${current.value}%`;
     });
 
     techSavvyElem.addEventListener("input", (event) => {
