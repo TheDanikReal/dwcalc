@@ -1,4 +1,4 @@
-import { ExtractionSpeed, SkillSpeed, type Stars } from "./GameData";
+import { ExtractionSpeed, SkillSpeed, type Stars } from "./GameData"
 
 export function displayStars(stars: Stars) {
     return "★".repeat(stars) + "☆".repeat(5 - stars)
@@ -33,7 +33,7 @@ export function calculateMachineCompletionTime(
     /** for machine cooldown 3 seconds and skill check appear chance 25% it
      *  results on 7 seconds
      */
-    const averageTimeForSkillCheckToAppear = machineCooldown + (1 / skillCheckAppearChance)
+    const averageTimeForSkillCheckToAppear = machineCooldown + 1 / skillCheckAppearChance
 
     /** average boost it gives, for 60% success chance and 2 completion rate
      *  it gives 1.2 units */
@@ -49,4 +49,30 @@ export function calculateMachineCompletionTime(
 
     const machineCompletionTime = machineUnits / totalSkillCheckSpeed
     return machineCompletionTime
+}
+
+/** calculate distance between two strings, used in search */
+export function calculateLevenshtein(a: string, b: string) {
+    const matrix: number[][] = []
+    for (let i = 0; i <= a.length; i++) matrix[i] = [i]
+    for (let i = 0; i <= b.length; i++) matrix[0][i] = i
+
+    /** go on all words and check them, i checks first word, j checks second word */
+    for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+            /** check if symbol is the same, if it's same, return 0, otherwise return 1 */
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1
+            matrix[i][j] = Math.min(
+                matrix[i - 1][j] + 1, // symbol needs to be removed
+                matrix[i][j - 1] + 1, // symbol needs to be placed
+                matrix[i - 1][j - 1] + cost, // symbol needs to be replaced
+            )
+
+            /** some mathematician magic */
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+                matrix[i][j] = Math.min(matrix[i][j], matrix[i - 2][j - 2] + 1)
+            }
+        }
+    }
+    return matrix[a.length][b.length]
 }

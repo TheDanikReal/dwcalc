@@ -1,0 +1,29 @@
+---
+---
+
+<fieldset>
+    <legend>search</legend>
+    <input
+        type="text"
+        placeholder="search query here"
+        id="searchQuery"
+    />
+</fieldset>
+<script>
+import { calculateLevenshtein } from "../utils/displayStars"
+import type { CharacterValue } from "../utils/GameData"
+
+    const searchElem = document.getElementById("searchQuery") as HTMLInputElement
+    const cards = document.querySelectorAll<HTMLElement>("[data-character-name]")
+
+    searchElem.addEventListener("input", (event) => {
+        const current = event.currentTarget as HTMLInputElement
+        const query = current.value.toLowerCase().trim()
+
+        for (const card of cards) {
+            const name = card.dataset.characterName as CharacterValue;
+            const isMatching = name.includes(query) || calculateLevenshtein(query, name) <= 2
+            card.style.display = isMatching ? "" : "none"
+        }
+    })
+</script>

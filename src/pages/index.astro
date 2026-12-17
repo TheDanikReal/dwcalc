@@ -1,6 +1,7 @@
 ---
 import CharacterCard from "../components/CharacterCard.astro";
 import CharacterStats from "../components/CharacterStats.astro";
+import SearchBox from "../components/SearchBox.astro";
 import SimulationSettings from "../components/SimulationSettings.astro";
 import { Characters, definitions } from '../utils/GameData';
 import type { CharacterValue } from '../utils/GameData';
@@ -27,6 +28,7 @@ import type { CharacterValue } from '../utils/GameData';
 			})}
 		</div>
 		<hr class="character-separator" />
+		<SearchBox />
 		<CharacterStats />
 		<SimulationSettings />
 	</body>
