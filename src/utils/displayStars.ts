@@ -51,7 +51,7 @@ export function calculateMachineCompletionTime(
     return machineCompletionTime
 }
 
-/** calculate distance between two strings, used in search */
+/** calculate minimal distance between two strings, used in search */
 export function calculateLevenshtein(a: string, b: string) {
     const matrix: number[][] = []
     for (let i = 0; i <= a.length; i++) matrix[i] = [i]
@@ -74,5 +74,7 @@ export function calculateLevenshtein(a: string, b: string) {
             }
         }
     }
-    return matrix[a.length][b.length]
+    // actual distance is matrix[a.length][b.length], but i want to get minimal distance to prefix
+    // so that eg peb would also result on getting pebble, so i use that
+    return Math.min(...matrix[a.length]);
 }

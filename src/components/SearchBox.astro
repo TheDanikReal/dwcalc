@@ -22,7 +22,8 @@ import type { CharacterValue } from "../utils/GameData"
 
         for (const card of cards) {
             const name = card.dataset.characterName as CharacterValue;
-            const isMatching = name.includes(query) || calculateLevenshtein(query, name) <= 2
+            const maxDistance = Math.floor(query.length / 3);
+            const isMatching = name.includes(query) || calculateLevenshtein(query, name) <= maxDistance;
             card.style.display = isMatching ? "" : "none"
         }
     })
