@@ -58,7 +58,24 @@ export const ExtractionSpeed: Record<Stars, number> = {
     3: 1,
     4: 1.2,
     5: 1.5
-  }
+}
+
+export const WalkSpeed: Record<Stars, number> = {
+    1: 10,
+    2: 12.5,
+    3: 15,
+    4: 17.5,
+    5: 20
+}
+
+// 20	22.5	25	27.5	30
+export const RunSpeed: Record<Stars, number> = {
+    1: 20,
+    2: 22.5,
+    3: 25,
+    4: 27.5,
+    5: 30
+}
 
 export type CharacterValue = (typeof Characters)[keyof typeof Characters];
 

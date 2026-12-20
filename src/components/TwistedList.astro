@@ -1,0 +1,117 @@
+---
+import { getPanicSpeed, twisteds } from "../utils/twisteds";
+---
+
+<fieldset>
+    <legend>twisteds</legend>
+    {Object.entries(twisteds).map(([name, definition]) => {
+        return (
+            <div data-name={name}>
+                <div class="card-main">
+                    <div class="name-row">
+                        <span class="twisted-name">Twisted {name}</span>
+                        {definition.isDemon && (
+                            <span class="badge badge-demon">Demon</span>
+                        )}
+                        <span
+                            class={`badge rarity-${definition.rarity.toLowerCase()}`}
+                        >
+                            Rarity: {definition.rarity}
+                        </span>
+                        <span class={`badge`}>
+                            Walk speed: {definition.walkSpeed}
+                        </span>
+                        <span class={`badge`}>
+                            Run speed: {definition.runSpeed}
+                        </span>
+                        <span class={`badge`}>
+                            Panic speed: {getPanicSpeed(definition)}
+                        </span>
+                        <span class={`badge`}>
+                            Attention span: {definition.attentionSpan}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        );
+    })}
+</fieldset>
+<script>
+import { selectedCharacter } from "../stores/character";
+import { RunSpeed, WalkSpeed } from "../utils/GameData";
+import { twisteds, type TwistedId } from "../utils/twisteds";
+
+    selectedCharacter.listen((character) => {
+        if (!character) return;
+        const twistedElems = document.querySelectorAll<HTMLDivElement>("[data-name]");
+        twistedElems.forEach((twisted) => {
+            const name = twisted.getAttribute("data-name") as TwistedId | null;
+            if (!name) return
+            const definition = twisteds[name]
+            if (!definition) return
+            const speedStars = character.definition.stats.speed
+            const walkSpeed = WalkSpeed[speedStars]
+            const runSpeed = RunSpeed[speedStars]
+            /* coming soon
+            if (definition.runSpeed > walkSpeed) {
+                twisted.style.border = "2px solid #fff";
+            } else {
+                twisted.style.border = "1px solid #555";
+            }
+                */
+        });
+    });
+</script>
+<style>
+    .name-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .twisted-name {
+        flex-basis: 100%;
+    }
+
+    .badge {
+        padding: 0.15rem 0.45rem;
+        border-radius: 0.25rem;
+        background: #333;
+        font-size: 0.8rem;
+    }
+
+    .rarity-common {
+        color: #ddd;
+        border: 1px solid #777;
+    }
+
+    .rarity-uncommon {
+        color: #b6dca5;
+        border: 1px solid #648653;
+    }
+
+    .rarity-rare {
+        color: #a9d2f2;
+        border: 1px solid #527d9d;
+    }
+
+    .rarity-main {
+        color: #d3b5f0;
+        border: 1px solid #80619f;
+    }
+
+    .rarity-lethal {
+        color: #f0b0a7;
+        border: 1px solid #a55f57;
+    }
+
+    .badge-demon {
+        background: #71343b;
+    }
+
+    [data-name] {
+        border: 1px solid #555;
+        padding: 0.4rem;
+        margin-block: 0.35rem;
+    }
+</style>
