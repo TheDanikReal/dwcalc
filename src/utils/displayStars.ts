@@ -78,3 +78,14 @@ export function calculateLevenshtein(a: string, b: string) {
     // so that eg peb would also result on getting pebble, so i use that
     return Math.min(...matrix[a.length]);
 }
+
+/** calculating tap run speed, which is speed when you click sprint
+ *  then untap it, and it's basically to run always on this speed
+*/
+export function calculateTapRunSpeed(walkSpeed: number, runSpeed: number, isAstro: boolean) {
+    const sprintUsage = 100 / 12
+    const sprintRegen = isAstro ? 3.6 : 2.4
+    // basically 0.2236 (not with astro), which is 22.36%
+    const tapRunPercents = sprintRegen / (sprintRegen + sprintUsage)
+    return walkSpeed + tapRunPercents * (runSpeed - walkSpeed)
+}

@@ -1,9 +1,14 @@
 ---
 import { getPanicSpeed, twisteds } from "../utils/twisteds";
+import { TierColors } from "../utils/speedTiers"
 ---
 
 <fieldset>
     <legend>twisteds</legend>
+    <div>
+        {Object.entries(TierColors).map(([name, definition]) =>
+        (<div style={`color: ${definition.border}`}>{name} - {definition.text}</div>))}
+    </div>
     {Object.entries(twisteds).map(([name, definition]) => {
         return (
             <div data-name={name}>
@@ -37,28 +42,38 @@ import { getPanicSpeed, twisteds } from "../utils/twisteds";
     })}
 </fieldset>
 <script>
-import { selectedCharacter } from "../stores/character";
-import { RunSpeed, WalkSpeed } from "../utils/GameData";
-import { twisteds, type TwistedId } from "../utils/twisteds";
+    import { selectedCharacter } from "../stores/character";
+    import { calculateTapRunSpeed } from "../utils/displayStars";
+    import { RunSpeed, WalkSpeed } from "../utils/GameData";
+    import { getSpeedTier, TierColors } from "../utils/speedTiers";
+    import {
+        twisteds,
+        type TwistedId,
+    } from "../utils/twisteds";
 
     selectedCharacter.listen((character) => {
         if (!character) return;
-        const twistedElems = document.querySelectorAll<HTMLDivElement>("[data-name]");
+        const speedStars = character.definition.stats.speed;
+        const walkSpeed = WalkSpeed[speedStars];
+        const runSpeed = RunSpeed[speedStars];
+        const isAstro = character.name === "astro";
+        const tapRunSpeed = calculateTapRunSpeed(walkSpeed, runSpeed, isAstro);
+
+        const twistedElems =
+            document.querySelectorAll<HTMLDivElement>("[data-name]");
         twistedElems.forEach((twisted) => {
             const name = twisted.getAttribute("data-name") as TwistedId | null;
-            if (!name) return
-            const definition = twisteds[name]
-            if (!definition) return
-            const speedStars = character.definition.stats.speed
-            const walkSpeed = WalkSpeed[speedStars]
-            const runSpeed = RunSpeed[speedStars]
-            /* coming soon
-            if (definition.runSpeed > walkSpeed) {
-                twisted.style.border = "2px solid #fff";
-            } else {
-                twisted.style.border = "1px solid #555";
-            }
-                */
+            if (!name) return;
+            const definition = twisteds[name];
+            if (!definition) return;
+
+            const tier = definition.isStatic ? "white" : getSpeedTier(
+                { walkSpeed, runSpeed, tapRunSpeed },
+                definition,
+            );
+            const config = TierColors[tier];
+
+            twisted.style.border = `2px solid ${config.border}`;
         });
     });
 </script>
