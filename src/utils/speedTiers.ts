@@ -6,11 +6,11 @@ export const TierColors: Record<
     SpeedTier,
     { border: string; text: string }
 > = {
-    purple: { border: "#a855f7", text: "Outwalk (Panic)" },
+    purple: { border: "#6c00d1", text: "Outwalk (Panic)" },
     blue: { border: "#3b82f6", text: "Outwalk" },
     orange: { border: "#f97316", text: "Tap Run" },
     pink: { border: "#ec4899", text: "Outrun Only" },
-    red: { border: "#ef4444", text: "Can't Run" },
+    red: { border: "#ff0000", text: "Can't Run" },
     white: { border: "#ffffff", text: "Static" }
 };
 
