@@ -99,9 +99,7 @@ import { TierColors } from "../utils/speedTiers"
 const list = document.getElementById('twisted-list') as HTMLDivElement;
 const select = document.getElementById('twisted-sort') as HTMLSelectElement;
 
-const cards = Array.from(
-    list.querySelectorAll<HTMLElement>(':scope > [data-twisted-name]')
-)
+const cards = [...list.querySelectorAll<HTMLElement>(':scope > [data-twisted-name]')]
 
 type SortKey =
     | 'name'
