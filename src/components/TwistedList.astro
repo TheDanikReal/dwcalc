@@ -9,6 +9,20 @@ import { TierColors } from "../utils/speedTiers"
         {Object.entries(TierColors).map(([name, definition]) =>
         (<div style={`color: ${definition.border}`}>{name} - {definition.text}</div>))}
     </div>
+    <div class="sort-control">
+    <label for="twisted-sort">Sort by:</label>
+    <select id="twisted-sort">
+        <option value="name-asc">Name (A -> Z)</option>
+        <option value="name-desc">Name (Z -> A)</option>
+        <option value="rarity-desc">Rarity (High -> Low)</option>
+        <option value="rarity-asc">Rarity (Low -> High)</option>
+        <option value="walkSpeed-desc">Walk speed (High -> Low)</option>
+        <option value="runSpeed-desc">Run speed (High -> Low)</option>
+        <option value="panicSpeed-desc">Panic speed (High -> Low)</option>
+        <option value="attentionSpan-desc">Attention span (High -> Low)</option>
+    </select>
+    </div>
+    <div id="twisted-list">
     {Object.entries(twisteds).map(([name, definition]) => {
         return (
             <div data-twisted-name={name}>
@@ -40,12 +54,16 @@ import { TierColors } from "../utils/speedTiers"
             </div>
         );
     })}
+    </div>
 </fieldset>
 <script>
     import { selectedCharacter } from "../stores/character";
     import { calculateTapRunSpeed } from "../utils/displayStars";
     import { RunSpeed, WalkSpeed } from "../utils/GameData";
     import { getSpeedTier, TierColors } from "../utils/speedTiers";
+    import type { TwistedDefinition } from "../utils/twisteds";
+    import { rarityRank } from "../utils/twisteds";
+    import { getPanicSpeed } from "../utils/twisteds";
     import {
         twisteds,
         type TwistedId,
@@ -76,6 +94,64 @@ import { TierColors } from "../utils/speedTiers"
             twisted.style.border = `2px solid ${config.border}`;
         });
     });
+
+// sorting
+const list = document.getElementById('twisted-list') as HTMLDivElement;
+const select = document.getElementById('twisted-sort') as HTMLSelectElement;
+
+const cards = Array.from(
+    list.querySelectorAll<HTMLElement>(':scope > [data-twisted-name]')
+)
+
+type SortKey =
+    | 'name'
+    | 'rarity'
+    | 'walkSpeed'
+    | 'runSpeed'
+    | 'panicSpeed'
+    | 'attentionSpan';
+
+function getValue(key: Exclude<SortKey, "name">, definition: TwistedDefinition) {
+    if (key === "panicSpeed") {
+        return getPanicSpeed(definition)
+    }
+    if (key === "rarity") {
+        return rarityRank[definition.rarity]
+    }
+    if (key === "attentionSpan") {
+        const span = definition.attentionSpan
+        if (span === "Static") return 0
+        if (span === "Always") return 9999
+        if (span === "Infinite") return 99999
+        return span
+    }
+    return definition[key]
+}
+
+function sortTwisteds(by: SortKey, asc: boolean) {
+    cards.sort((a, b) => {
+        const aDef = twisteds[a.dataset.twistedName as TwistedId]
+        const bDef = twisteds[b.dataset.twistedName as TwistedId]
+        if (!aDef || !bDef) return 0
+        let diff = 0;
+
+        if (by === 'name') {
+            diff = (a.dataset.twistedName ?? '')
+                .localeCompare(b.dataset.twistedName ?? '');
+        } else {
+            diff = getValue(by, aDef) - getValue(by, bDef)
+        }
+
+        return asc ? diff : -diff;
+    });
+
+    list.append(...cards);
+}
+
+select?.addEventListener('change', () => {
+    const [by, dir] = select.value.split('-') as [SortKey, 'asc' | 'desc'];
+    sortTwisteds(by, dir === 'asc');
+});
 </script>
 <style>
     .name-row {
