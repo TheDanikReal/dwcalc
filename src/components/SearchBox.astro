@@ -1,4 +1,9 @@
 ---
+interface Props {
+    searchComponent: string
+}
+
+const { searchComponent } = Astro.props
 ---
 
 <fieldset>
@@ -7,24 +12,31 @@
         type="text"
         placeholder="search query here"
         id="searchQuery"
+        data-search-component={searchComponent}
     />
 </fieldset>
 <script>
-import { calculateLevenshtein } from "../utils/displayStars"
-import type { CharacterValue } from "../utils/GameData"
+    import { calculateLevenshtein } from "../utils/displayStars"
 
-    const searchElem = document.getElementById("searchQuery") as HTMLInputElement
-    const cards = document.querySelectorAll<HTMLElement>("[data-character-name]")
+    const searchComponents = document.querySelectorAll<HTMLInputElement>("#searchQuery")
 
-    searchElem.addEventListener("input", (event) => {
-        const current = event.currentTarget as HTMLInputElement
-        const query = current.value.toLowerCase().trim()
+    for (let searchElem of searchComponents) {
+        const searchQuery = searchElem.dataset.searchComponent
+        if (!searchQuery) continue
+        const attribute = `data-${searchQuery}`
+        const cards = document.querySelectorAll<HTMLElement>(`[${attribute}]`)
 
-        for (const card of cards) {
-            const name = card.dataset.characterName as CharacterValue;
-            const maxDistance = Math.floor(query.length / 3);
-            const isMatching = name.includes(query) || calculateLevenshtein(query, name) <= maxDistance;
-            card.style.display = isMatching ? "" : "none"
-        }
-    })
+        searchElem.addEventListener("input", (event) => {
+            const current = event.currentTarget as HTMLInputElement
+            const query = current.value.toLowerCase().trim()
+
+            for (const card of cards) {
+                const name = card.getAttribute(attribute) as string
+                const maxDistance = Math.floor(query.length / 3)
+                const isMatching =
+                    name.includes(query) || calculateLevenshtein(query, name) <= maxDistance
+                card.style.display = isMatching ? "" : "none"
+            }
+        })
+    }
 </script>

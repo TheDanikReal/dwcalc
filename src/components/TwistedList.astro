@@ -11,7 +11,7 @@ import { TierColors } from "../utils/speedTiers"
     </div>
     {Object.entries(twisteds).map(([name, definition]) => {
         return (
-            <div data-name={name}>
+            <div data-twisted-name={name}>
                 <div class="card-main">
                     <div class="name-row">
                         <span class="twisted-name">Twisted {name}</span>
@@ -60,9 +60,9 @@ import { TierColors } from "../utils/speedTiers"
         const tapRunSpeed = calculateTapRunSpeed(walkSpeed, runSpeed, isAstro);
 
         const twistedElems =
-            document.querySelectorAll<HTMLDivElement>("[data-name]");
+            document.querySelectorAll<HTMLDivElement>("[data-twisted-name]");
         twistedElems.forEach((twisted) => {
-            const name = twisted.getAttribute("data-name") as TwistedId | null;
+            const name = twisted.getAttribute("data-twisted-name") as TwistedId | null;
             if (!name) return;
             const definition = twisteds[name];
             if (!definition) return;
@@ -124,7 +124,7 @@ import { TierColors } from "../utils/speedTiers"
         background: #71343b;
     }
 
-    [data-name] {
+    [data-twisted-name] {
         border: 1px solid #555;
         padding: 0.4rem;
         margin-block: 0.35rem;
