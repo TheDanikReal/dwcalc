@@ -1,12 +1,12 @@
 import type { TwistedDefinition } from "./twisteds";
 
-export type SpeedTier = "purple" | "blue" | "orange" | "pink" | "red" | "white";
+export type SpeedTier = "green" | "blue" | "orange" | "pink" | "red" | "white";
 
 export const TierColors: Record<
     SpeedTier,
     { border: string; text: string }
 > = {
-    purple: { border: "#6c00d1", text: "Outwalk (Panic)" },
+    green: { border: "#00ff00", text: "Outwalk (Panic)" },
     blue: { border: "#3b82f6", text: "Outwalk" },
     orange: { border: "#f97316", text: "Tap Run" },
     pink: { border: "#ec4899", text: "Outrun Only" },
@@ -22,7 +22,7 @@ export function getSpeedTier(
         twisted.panicSpeed ?? Number((twisted.runSpeed * 1.2).toFixed(1));
     const chaseSpeed = twisted.runSpeed;
 
-    if (player.walkSpeed >= panicSpeed) return "purple";
+    if (player.walkSpeed >= panicSpeed) return "green";
 
     if (player.walkSpeed >= chaseSpeed) return "blue";
 
