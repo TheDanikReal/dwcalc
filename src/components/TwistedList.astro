@@ -119,7 +119,6 @@ function getValue(key: Exclude<SortKey, "name">, definition: TwistedDefinition) 
     if (key === "attentionSpan") {
         const span = definition.attentionSpan
         if (span === "Static") return 0
-        if (span === "Always") return 9999
         if (span === "Infinite") return 99999
         return span
     }

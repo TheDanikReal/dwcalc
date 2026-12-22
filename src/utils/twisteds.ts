@@ -1,7 +1,7 @@
 import { Characters, type CharacterValue } from "./GameData";
 
 export type Rarity = 'Common' | 'Uncommon' | 'Rare' | 'Main' | 'Lethal';
-export type AttentionSpan = number | 'Static' | 'Always' | 'Infinite';
+export type AttentionSpan = number | 'Static' | 'Infinite';
 export type TwistedId = CharacterValue | 'dessa' | 'dioda';
 
 export interface TwistedStats {
@@ -46,7 +46,7 @@ export const twisteds: Partial<Record<TwistedId, TwistedDefinition>> = {
 
   // uncommon
   [Characters.Brightney]: { rarity: 'Uncommon', walkSpeed: 12, runSpeed: 18, attentionSpan: 2 },
-  [Characters.Connie]: { rarity: 'Uncommon', walkSpeed: 8, runSpeed: 8, attentionSpan: 'Always' },
+  [Characters.Connie]: { rarity: 'Uncommon', walkSpeed: 8, runSpeed: 8, attentionSpan: 'Static' },
   [Characters.Finn]: { rarity: 'Uncommon', walkSpeed: 8.5, runSpeed: 16, attentionSpan: 1.5 },
   [Characters.Flyte]: { rarity: 'Uncommon', walkSpeed: 17, runSpeed: 17.5, attentionSpan: 2, isDemon: true },
   [Characters.Ginger]: { rarity: 'Uncommon', walkSpeed: 6, runSpeed: 14, panicSpeed: 17.5, attentionSpan: 10, isDemon: true },
